@@ -1,0 +1,27 @@
+package views
+
+import "kei0528/portfolio-go/statics"
+
+
+templ Home(content statics.Contents) {
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>{ content.Name } - { content.SubTitle }</title>
+      <link rel="stylesheet" href="/styles/index.css">
+    </head>
+    <body>
+      <main class="container">
+        <h1>{ content.Name }</h1>
+        <p>{ content.SubTitle }</p>
+        <ul>
+          for _, link := range content.Links {
+            <li><a href={ (link.URL) }>{ link.Label }</a></li>
+          }
+        </ul>
+      </main>
+    </body>
+  </html>
+}
